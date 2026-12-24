@@ -1,7 +1,7 @@
 
 import { useState } from 'react'
 
-function ProductoCard({ producto, agregarAlCarrito }) {
+function ProductoCard({ producto, agregarAlCarrito, abrirDetalle }) {
   const [tonoSeleccionado, setTonoSeleccionado] = useState(null)
 
   const noDisponible =
@@ -10,11 +10,20 @@ function ProductoCard({ producto, agregarAlCarrito }) {
 
   const tonos = producto.tonos || []
 
-  const tonoAgotado = tonoSeleccionado?.disponibilidad !== 'Disponible'
+  const tonoAgotado =
+    tonoSeleccionado !== null &&
+    tonoSeleccionado?.disponibilidad !== 'Disponible'
 
   const botonDeshabilitado =
     noDisponible ||
     (tonos.length > 0 && (!tonoSeleccionado || tonoAgotado))
+
+  function manejarTeclado(e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      abrirDetalle(producto)
+    }
+  }
 
   return (
     <article
@@ -22,7 +31,15 @@ function ProductoCard({ producto, agregarAlCarrito }) {
         noDisponible ? 'product-unavailable' : ''
       }`}
     >
-      <div className="product-image">
+      <div
+        className="product-image"
+        role="button"
+        tabIndex={0}
+        aria-label={`Ver detalles de ${producto.nombre}`}
+        onClick={() => abrirDetalle(producto)}
+        onKeyDown={manejarTeclado}
+        style={{ cursor: 'pointer' }}
+      >
         {producto.imagen ? (
           <img src={producto.imagen} alt={producto.nombre} />
         ) : (
@@ -33,7 +50,12 @@ function ProductoCard({ producto, agregarAlCarrito }) {
       <div className="product-info">
         <p>{producto.categoria.toUpperCase()}</p>
 
-        <h3>{producto.nombre}</h3>
+        <h3
+          onClick={() => abrirDetalle(producto)}
+          style={{ cursor: 'pointer' }}
+        >
+          {producto.nombre}
+        </h3>
 
         {producto.marca && producto.marca !== 'Por definir' && (
           <small>{producto.marca}</small>
