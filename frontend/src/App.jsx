@@ -230,7 +230,7 @@ function App() {
               volverAlCatalogo()
             }}
           >
-            MAKEUP AURORA<span>.</span>
+            AURORA MAKEUP<span>.</span>
           </a>
 
           <div className="nav-links desktop-links">
@@ -272,7 +272,7 @@ function App() {
                 volverAlCatalogo()
               }}
             >
-              MAKEUP AURORA<span>.</span>
+              AURORA MAKEUP<span>.</span>
             </a>
 
             <div className="mobile-actions">
@@ -393,7 +393,7 @@ function App() {
                     </div>
 
                     <div className="ad-content">
-                      <p className="ad-label">NOVEDADES MAKEUP AURORA</p>
+                      <p className="ad-label">NOVEDADES AURORA MAKEUP</p>
 
                       <h2>{anuncioActual.nombre}</h2>
 
@@ -505,7 +505,7 @@ function App() {
             <section id="nosotros" className="catalog-section">
               <p className="eyebrow">CONOCE NUESTRA MARCA</p>
 
-              <h2>Bienvenida a Makeup Aurora.</h2>
+              <h2>Bienvenida a Aurora Makeup.</h2>
 
               <p>
                 Un espacio dedicado a la belleza,
@@ -680,7 +680,7 @@ function App() {
         </div>
 
         <div className="footer-bottom">
-          <p>MAKEUP AURORA — BELLEZA EN CADA DETALLE.</p>
+          <p>AURORA MAKEUP — BELLEZA EN CADA DETALLE.</p>
         </div>
       </footer>
     </>
