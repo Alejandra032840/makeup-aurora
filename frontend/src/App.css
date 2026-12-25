@@ -525,6 +525,7 @@
   width: 100%;
   max-width: 430px;
   height: 100vh;
+  height: 100dvh;
   background: var(--color-marfil);
   padding: 35px;
   overflow-y: auto;
@@ -1031,7 +1032,8 @@ footer {
   text-align: center;
 }
 
-.cart-checkout button {
+.checkout-button {
+  display: block;
   width: 100%;
   padding: 16px;
   border: none;
@@ -1039,9 +1041,48 @@ footer {
   color: white;
   font-size: 12px;
   letter-spacing: 1px;
+  text-align: center;
+  text-decoration: none;
   text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+.checkout-button:hover {
+  background: var(--color-ciruela);
+}
+
+.checkout-button:disabled {
+  background: var(--color-cereza);
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* CAMBIOS EN LOS PRODUCTOS GUARDADOS */
+
+.cart-notice {
+  padding: 12px 15px;
+  background: #F3E9D9;
+  color: #6F5128;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cart-item-details .cart-item-notice {
+  color: #6F5128;
+  line-height: 1.5;
+}
+
+.cart-item-details h3 {
+  overflow-wrap: anywhere;
+}
+
+.cart-item-excluded .cart-item-image {
+  filter: grayscale(35%);
+  opacity: 0.75;
+}
+
+.cart-item-excluded .cart-item-price {
+  text-decoration: line-through;
 }
 
 .cart-checkout p {

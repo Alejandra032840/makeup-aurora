@@ -1,13 +1,18 @@
-import { obtenerClaveVariante } from '../utils/bolsa'
+import { crearEnlacePedido, obtenerClaveVariante } from '../utils/bolsa'
 
 function Bolsa({
-  carrito,
+  lineas,
   totalCarrito,
   cerrarBolsa,
   eliminarDelCarrito,
   aumentarCantidad,
   disminuirCantidad,
+  aceptarCambios,
 }) {
+  const lineasPedido = lineas.filter((linea) => linea.incluido)
+  const hayCambios = lineas.some((linea) => linea.avisos.length > 0)
+  const hayPorConfirmar = lineasPedido.some((linea) => linea.porConfirmar)
+
   return (
     <div className="cart-overlay">
       <div className="cart-panel">
@@ -22,18 +27,27 @@ function Bolsa({
           </button>
         </div>
 
-        {carrito.length === 0 ? (
+        {lineas.length === 0 ? (
           <p className="empty-cart">
             Tu bolsa está vacía.
           </p>
         ) : (
           <div className="cart-products">
-            {carrito.map((producto) => {
+            {hayCambios && (
+              <p className="cart-notice" role="status">
+                Algunos productos cambiaron desde que los agregaste.
+                Revisa tu bolsa antes de continuar.
+              </p>
+            )}
+
+            {lineas.map((producto) => {
               const clave = obtenerClaveVariante(producto)
 
               return (
                 <div
-                  className="cart-item"
+                  className={`cart-item ${
+                    producto.incluido ? '' : 'cart-item-excluded'
+                  }`}
                   key={clave}
                 >
                   <div className="cart-item-content">
@@ -73,26 +87,42 @@ function Bolsa({
                         ${producto.precio.toLocaleString('es-CO')}
                       </p>
 
-                      <div className="quantity-controls">
-                        <button
-                          onClick={() => disminuirCantidad(clave)}
-                        >
-                          −
-                        </button>
+                      {producto.porConfirmar && (
+                        <span className="availability por-confirmar">
+                          Por confirmar
+                        </span>
+                      )}
 
-                        <span>{producto.cantidad}</span>
+                      {producto.avisos.map((aviso) => (
+                        <p className="cart-item-notice" key={aviso}>
+                          {aviso}
+                        </p>
+                      ))}
 
-                        <button
-                          onClick={() => aumentarCantidad(clave)}
-                        >
-                          +
-                        </button>
-                      </div>
+                      {producto.incluido && (
+                        <>
+                          <div className="quantity-controls">
+                            <button
+                              onClick={() => disminuirCantidad(clave)}
+                            >
+                              −
+                            </button>
 
-                      <p className="cart-subtotal">
-                        Subtotal: $
-                        {(producto.precio * producto.cantidad).toLocaleString('es-CO')}
-                      </p>
+                            <span>{producto.cantidad}</span>
+
+                            <button
+                              onClick={() => aumentarCantidad(clave)}
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <p className="cart-subtotal">
+                            Subtotal: $
+                            {(producto.precio * producto.cantidad).toLocaleString('es-CO')}
+                          </p>
+                        </>
+                      )}
 
                       <button
                         className="remove-product"
@@ -116,13 +146,35 @@ function Bolsa({
           </strong>
         </div>
 
-        {carrito.length > 0 && (
+        {lineas.length > 0 && (
           <div className="cart-checkout">
-            <button type="button" disabled>
-              Continuar con mi pedido
-            </button>
+            {lineasPedido.length > 0 ? (
+              <>
+                <a
+                  className="checkout-button"
+                  href={crearEnlacePedido(lineasPedido, totalCarrito)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={aceptarCambios}
+                >
+                  Continuar con mi pedido
+                </a>
 
-            <p>Próximamente podrás confirmar tu pedido.</p>
+                <p>
+                  Se abrirá WhatsApp con tu pedido listo para enviar.
+                  {hayPorConfirmar &&
+                    ' Te confirmaremos la disponibilidad de los productos por confirmar.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <button type="button" className="checkout-button" disabled>
+                  Continuar con mi pedido
+                </button>
+
+                <p>Agrega un producto disponible para hacer tu pedido.</p>
+              </>
+            )}
           </div>
         )}
       </div>

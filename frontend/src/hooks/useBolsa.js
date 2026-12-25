@@ -1,16 +1,12 @@
 import { useState, useEffect } from 'react'
-import { obtenerClaveVariante } from '../utils/bolsa'
+import {
+  leerBolsaGuardada,
+  obtenerClaveVariante,
+  revisarItem,
+} from '../utils/bolsa'
 
 function useBolsa() {
-  const [carrito, setCarrito] = useState(() => {
-    const carritoGuardado = localStorage.getItem('bolsaMakeupAurora')
-
-    try {
-      return carritoGuardado ? JSON.parse(carritoGuardado) : []
-    } catch {
-      return []
-    }
-  })
+  const [carrito, setCarrito] = useState(leerBolsaGuardada)
 
   // GUARDAR LA BOLSA
   useEffect(() => {
@@ -52,7 +48,7 @@ function useBolsa() {
       if (productoExistente) {
         return carritoActual.map((item) =>
           obtenerClaveVariante(item) === clave
-            ? { ...item, cantidad: item.cantidad + 1 }
+            ? { ...nuevoProducto, cantidad: item.cantidad + 1 }
             : item
         )
       }
@@ -96,12 +92,27 @@ function useBolsa() {
     )
   }
 
-  // CALCULAR TOTAL
-  const totalCarrito = carrito.reduce(
-    (total, producto) =>
-      total + producto.precio * producto.cantidad,
-    0
-  )
+  // ACEPTAR LOS CAMBIOS DEL CATÁLOGO QUE LA CLIENTA YA VIO
+  function aceptarCambios() {
+    setCarrito((carritoActual) =>
+      carritoActual.map((item) => {
+        const { incluido, precio, disponibilidad, tonoSeleccionado } =
+          revisarItem(item)
+
+        return incluido
+          ? { ...item, precio, disponibilidad, tonoSeleccionado }
+          : item
+      })
+    )
+  }
+
+  // REVISAR LA BOLSA CON LOS PRECIOS Y LA DISPONIBILIDAD ACTUALES
+  const lineas = carrito.map(revisarItem)
+
+  // CALCULAR TOTAL (SOLO LO QUE SE PUEDE PEDIR)
+  const totalCarrito = lineas
+    .filter((linea) => linea.incluido)
+    .reduce((total, linea) => total + linea.precio * linea.cantidad, 0)
 
   // CALCULAR UNIDADES
   const unidadesCarrito = carrito.reduce(
@@ -110,13 +121,14 @@ function useBolsa() {
   )
 
   return {
-    carrito,
+    lineas,
     totalCarrito,
     unidadesCarrito,
     agregarAlCarrito,
     eliminarDelCarrito,
     aumentarCantidad,
     disminuirCantidad,
+    aceptarCambios,
   }
 }
 

@@ -92,12 +92,13 @@ function App() {
 
         {carritoAbierto && (
           <Bolsa
-            carrito={bolsa.carrito}
+            lineas={bolsa.lineas}
             totalCarrito={bolsa.totalCarrito}
             cerrarBolsa={() => setCarritoAbierto(false)}
             eliminarDelCarrito={bolsa.eliminarDelCarrito}
             aumentarCantidad={bolsa.aumentarCantidad}
             disminuirCantidad={bolsa.disminuirCantidad}
+            aceptarCambios={bolsa.aceptarCambios}
           />
         )}
       </main>

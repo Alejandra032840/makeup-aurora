@@ -1,3 +1,5 @@
+import { whatsapp } from '../data/contacto'
+
 function PiePagina() {
   return (
     <footer id="contacto" className="contact-footer">
@@ -11,12 +13,12 @@ function PiePagina() {
 
         <div className="contact-details">
           <a
-            href="https://wa.me/573185915297"
+            href={`https://wa.me/${whatsapp.numero}`}
             target="_blank"
             rel="noopener noreferrer"
           >
             WhatsApp
-            <span>+57 318 591 5297</span>
+            <span>{whatsapp.texto}</span>
           </a>
 
           <a
