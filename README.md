@@ -27,6 +27,7 @@ Otros comandos, también dentro de `frontend/`:
 | Qué | Archivo |
 | --- | --- |
 | Productos, precios, tonos y disponibilidad | `frontend/src/data/productos.js` |
+| Métodos y precios de envío, métodos de pago | `frontend/src/data/pedido.js` |
 | Fotos de los productos | `frontend/src/assets/productos/` |
 | Número de WhatsApp | `frontend/src/data/contacto.js` |
 | Instagram, ubicación y correo | `frontend/src/components/PiePagina.jsx` |

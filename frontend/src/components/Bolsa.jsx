@@ -1,4 +1,4 @@
-import { crearEnlacePedido, obtenerClaveVariante } from '../utils/bolsa'
+import { obtenerClaveVariante } from '../utils/bolsa'
 
 function Bolsa({
   lineas,
@@ -7,7 +7,7 @@ function Bolsa({
   eliminarDelCarrito,
   aumentarCantidad,
   disminuirCantidad,
-  aceptarCambios,
+  iniciarPedido,
 }) {
   const lineasPedido = lineas.filter((linea) => linea.incluido)
   const hayCambios = lineas.some((linea) => linea.avisos.length > 0)
@@ -150,18 +150,16 @@ function Bolsa({
           <div className="cart-checkout">
             {lineasPedido.length > 0 ? (
               <>
-                <a
+                <button
+                  type="button"
                   className="checkout-button"
-                  href={crearEnlacePedido(lineasPedido, totalCarrito)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={aceptarCambios}
+                  onClick={iniciarPedido}
                 >
                   Continuar con mi pedido
-                </a>
+                </button>
 
                 <p>
-                  Se abrirá WhatsApp con tu pedido listo para enviar.
+                  Completa tus datos de entrega y pago para confirmar tu pedido.
                   {hayPorConfirmar &&
                     ' Te confirmaremos la disponibilidad de los productos por confirmar.'}
                 </p>

@@ -106,6 +106,11 @@ function useBolsa() {
     )
   }
 
+  // VACIAR LA BOLSA COMPLETA
+  function vaciarBolsa() {
+    setCarrito([])
+  }
+
   // REVISAR LA BOLSA CON LOS PRECIOS Y LA DISPONIBILIDAD ACTUALES
   const lineas = carrito.map(revisarItem)
 
@@ -129,6 +134,7 @@ function useBolsa() {
     aumentarCantidad,
     disminuirCantidad,
     aceptarCambios,
+    vaciarBolsa,
   }
 }
 

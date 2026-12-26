@@ -4,6 +4,7 @@ import Portada from './components/Portada'
 import Catalogo from './components/Catalogo'
 import ProductoDetalle from './components/ProductoDetalle'
 import Bolsa from './components/Bolsa'
+import Pedido from './components/Pedido'
 import PiePagina from './components/PiePagina'
 import useBolsa from './hooks/useBolsa'
 import useAnuncios from './hooks/useAnuncios'
@@ -13,6 +14,7 @@ function App() {
   const [categoriaActiva, setCategoriaActiva] = useState('Todos')
   const [busqueda, setBusqueda] = useState('')
   const [productoSeleccionado, setProductoSeleccionado] = useState(null)
+  const [pedidoAbierto, setPedidoAbierto] = useState(false)
   const [carritoAbierto, setCarritoAbierto] = useState(false)
 
   const bolsa = useBolsa()
@@ -30,19 +32,73 @@ function App() {
   // ABRIR LA FICHA DE UN PRODUCTO
   function abrirDetalle(producto) {
     setProductoSeleccionado(producto)
+    setPedidoAbierto(false)
     setCarritoAbierto(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // INICIAR EL FLUJO DE PEDIDO DESDE LA BOLSA
+  function iniciarPedido() {
+    bolsa.aceptarCambios()
+    setCarritoAbierto(false)
+    setProductoSeleccionado(null)
+    setPedidoAbierto(true)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  // VOLVER AL INICIO (PORTADA)
+  function irAlInicio() {
+    setProductoSeleccionado(null)
+    setPedidoAbierto(false)
+    setCarritoAbierto(false)
+
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname)
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   // VOLVER AL CATÁLOGO
   function volverAlCatalogo() {
-    setProductoSeleccionado(null)
+    const estabaEnOtraVista = Boolean(productoSeleccionado || pedidoAbierto)
 
-    setTimeout(() => {
+    setProductoSeleccionado(null)
+    setPedidoAbierto(false)
+    setCarritoAbierto(false)
+
+    const desplazar = () => {
       document.getElementById('catalogo')?.scrollIntoView({
         behavior: 'smooth',
       })
-    }, 100)
+    }
+
+    if (estabaEnOtraVista) {
+      setTimeout(desplazar, 80)
+    } else {
+      desplazar()
+    }
+  }
+
+  // IR A CONTACTO
+  function irAContacto() {
+    const estabaEnOtraVista = Boolean(productoSeleccionado || pedidoAbierto)
+
+    setProductoSeleccionado(null)
+    setPedidoAbierto(false)
+    setCarritoAbierto(false)
+
+    const desplazar = () => {
+      document.getElementById('contacto')?.scrollIntoView({
+        behavior: 'smooth',
+      })
+    }
+
+    if (estabaEnOtraVista) {
+      setTimeout(desplazar, 80)
+    } else {
+      desplazar()
+    }
   }
 
   return (
@@ -52,11 +108,20 @@ function App() {
         setBusqueda={setBusqueda}
         unidadesCarrito={bolsa.unidadesCarrito}
         abrirBolsa={() => setCarritoAbierto(true)}
+        irAlInicio={irAlInicio}
         volverAlCatalogo={volverAlCatalogo}
+        irAContacto={irAContacto}
       />
 
       <main>
-        {productoSeleccionado ? (
+        {pedidoAbierto ? (
+          <Pedido
+            lineas={bolsa.lineas}
+            abrirBolsa={() => setCarritoAbierto(true)}
+            vaciarBolsa={bolsa.vaciarBolsa}
+            volverAlCatalogo={volverAlCatalogo}
+          />
+        ) : productoSeleccionado ? (
           <ProductoDetalle
             producto={productoSeleccionado}
             volverAlCatalogo={volverAlCatalogo}
@@ -74,19 +139,6 @@ function App() {
               agregarAlCarrito={agregarAlCarrito}
               abrirDetalle={abrirDetalle}
             />
-
-            {/* NOSOTROS */}
-            <section id="nosotros" className="catalog-section">
-              <p className="eyebrow">CONOCE NUESTRA MARCA</p>
-
-              <h2>Bienvenida a Aurora Makeup.</h2>
-
-              <p>
-                Un espacio dedicado a la belleza,
-                la expresión personal y el amor
-                por el maquillaje.
-              </p>
-            </section>
           </>
         )}
 
@@ -98,7 +150,7 @@ function App() {
             eliminarDelCarrito={bolsa.eliminarDelCarrito}
             aumentarCantidad={bolsa.aumentarCantidad}
             disminuirCantidad={bolsa.disminuirCantidad}
-            aceptarCambios={bolsa.aceptarCambios}
+            iniciarPedido={iniciarPedido}
           />
         )}
       </main>

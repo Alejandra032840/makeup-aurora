@@ -5,7 +5,9 @@ function Encabezado({
   setBusqueda,
   unidadesCarrito,
   abrirBolsa,
+  irAlInicio,
   volverAlCatalogo,
+  irAContacto,
 }) {
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [buscadorMovilAbierto, setBuscadorMovilAbierto] = useState(false)
@@ -42,7 +44,7 @@ function Encabezado({
           className="brand desktop-brand"
           onClick={(e) => {
             e.preventDefault()
-            volverAlCatalogo()
+            irAlInicio()
           }}
         >
           AURORA MAKEUP<span>.</span>
@@ -51,12 +53,18 @@ function Encabezado({
         <div className="nav-links desktop-links">
           <a href="/" onClick={(e) => {
             e.preventDefault()
-            volverAlCatalogo()
+            irAlInicio()
           }}>Inicio</a>
 
-          <a href="#catalogo" onClick={volverAlCatalogo}>Catálogo</a>
-          <a href="#nosotros" onClick={volverAlCatalogo}>Nosotros</a>
-          <a href="#contacto" onClick={volverAlCatalogo}>Contacto</a>
+          <a href="#catalogo" onClick={(e) => {
+            e.preventDefault()
+            volverAlCatalogo()
+          }}>Catálogo</a>
+
+          <a href="#contacto" onClick={(e) => {
+            e.preventDefault()
+            irAContacto()
+          }}>Contacto</a>
         </div>
 
         <button
@@ -84,7 +92,8 @@ function Encabezado({
             className="brand mobile-brand"
             onClick={(e) => {
               e.preventDefault()
-              volverAlCatalogo()
+              cerrarMenu()
+              irAlInicio()
             }}
           >
             AURORA MAKEUP<span>.</span>
@@ -127,22 +136,19 @@ function Encabezado({
             <a href="/" onClick={(e) => {
               e.preventDefault()
               cerrarMenu()
-              volverAlCatalogo()
+              irAlInicio()
             }}>Inicio</a>
 
-            <a href="#catalogo" onClick={() => {
+            <a href="#catalogo" onClick={(e) => {
+              e.preventDefault()
               cerrarMenu()
               volverAlCatalogo()
             }}>Catálogo</a>
 
-            <a href="#nosotros" onClick={() => {
+            <a href="#contacto" onClick={(e) => {
+              e.preventDefault()
               cerrarMenu()
-              volverAlCatalogo()
-            }}>Nosotros</a>
-
-            <a href="#contacto" onClick={() => {
-              cerrarMenu()
-              volverAlCatalogo()
+              irAContacto()
             }}>Contacto</a>
           </div>
         )}
